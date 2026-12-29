@@ -16,7 +16,7 @@
 .research-hero h1{font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-1.6px;margin:10px 0}
 .research-hero>p{max-width:720px;font-size:17px;line-height:1.55;opacity:.8;margin:0}
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}.cats span{border:1px solid #254363;border-radius:999px;padding:5px 11px;font-size:13px;color:#93f5ff}
-.rsearch{width:100%;max-width:980px;padding:13px 16px;border-radius:12px;border:1px solid #254363;background:#0b1c34;color:#fff;font-size:16px;margin:16px 0 4px}.rsearch:focus{outline:2px solid #21d4ed}.noresult{display:none;padding:22px 10px;opacity:.75}.rlist{border-top:1px solid #1e3654;margin-top:14px}
+.rsearch{width:100%;max-width:980px;padding:13px 16px;border-radius:12px;border:1px solid #254363;background:#0b1c34;color:#fff;font-size:16px;margin:16px 0 4px}.rsearch:focus{outline:2px solid #21d4ed}.noresult{display:none;padding:22px 10px;opacity:.75}.rpager{display:flex;align-items:center;gap:8px;justify-content:center;margin:20px 0 6px}.rpager button{width:36px;height:36px;border-radius:9px;border:1px solid #254363;background:#0b1c34;color:#fff;cursor:pointer;font-size:16px}.rpager button.on{background:#21d4ed;color:#041329;font-weight:800;border-color:#21d4ed}.rpager button:disabled{opacity:.35;cursor:default}.rtotal{text-align:center;opacity:.75;font-size:14px;margin:8px 0 0}.rlist{border-top:1px solid #1e3654;margin-top:14px}
 .ritem{display:grid;grid-template-columns:112px 1fr 28px;gap:18px;align-items:center;padding:14px 10px;border-bottom:1px solid #1e3654;text-decoration:none;color:inherit;border-radius:10px;transition:background .15s}
 .ritem:hover{background:#0b1c34}
 .ritem img{width:112px;height:70px;object-fit:cover;border-radius:9px;display:block}
@@ -50,6 +50,20 @@
 <div><h3>Platform</h3><a href="platform.html">Platform overview</a><a href="attack-surface.html">Attack surface</a><a href="scanners.html">Security scanners</a><a href="web-appsec.html">Web AppSec</a><a href="threatleak.html">ThreatLeak</a></div><div><h3>Operations</h3><a href="threat-intelligence.html">Threat intelligence</a><a href="reporting.html">Reporting</a><a href="automation.html">Automation</a><a href="security.html">Security model</a><a href="deployment.html">Deployment</a></div>
 <div><h3>Connect</h3><a href="research.html">Research</a><a href="explore.html">3D Explorer</a><a href="demo.html">Request a demo</a><a href="demo.html?interest=Pricing">Pricing &amp; licensing</a></div></div>
 <div class="base"><small>© ThreatLark</small><a href="#top">Back to top</a></div></div></footer><script>
-const s=document.getElementById('rsearch'),items=[...document.querySelectorAll('.ritem')],none=document.getElementById('noresult');
-s.addEventListener('input',()=>{const q=s.value.trim().toLowerCase();let shown=0;items.forEach(i=>{const hit=!q||i.textContent.toLowerCase().includes(q);i.style.display=hit?'grid':'none';if(hit)shown++});none.style.display=shown?'none':'block'});
+const s=document.getElementById('rsearch'),items=[...document.querySelectorAll('.ritem')],none=document.getElementById('noresult'),pager=document.getElementById('rpager'),total=document.getElementById('rtotal');
+const PER=7;let page=1;
+function render(){
+ const q=s.value.trim().toLowerCase();
+ const hits=items.filter(i=>!q||i.textContent.toLowerCase().includes(q));
+ const pages=Math.max(1,Math.ceil(hits.length/PER)); if(page>pages)page=pages;
+ items.forEach(i=>i.style.display='none');
+ hits.slice((page-1)*PER,page*PER).forEach(i=>i.style.display='grid');
+ none.style.display=hits.length?'none':'block';
+ total.textContent=hits.length+' research'+(hits.length===1?'':'es')+' total - Page '+page+' of '+pages;
+ pager.innerHTML='';
+ const prev=document.createElement('button');prev.innerHTML='&larr;';prev.disabled=page<=1;prev.setAttribute('aria-label','Previous page');prev.onclick=()=>{page--;render()};pager.appendChild(prev);
+ for(let n=1;n<=pages;n++){const b=document.createElement('button');b.textContent=n;if(n===page)b.className='on';b.onclick=()=>{page=n;render()};pager.appendChild(b)}
+ const next=document.createElement('button');next.innerHTML='&rarr;';next.disabled=page>=pages;next.setAttribute('aria-label','Next page');next.onclick=()=>{page++;render()};pager.appendChild(next);
+}
+s.addEventListener('input',()=>{page=1;render()});render();
 </script></body></html>
