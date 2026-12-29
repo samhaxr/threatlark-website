@@ -256,7 +256,7 @@ function render(){
  total.textContent=hits.length+' research'+(hits.length===1?'':'es')+' total - Page '+page+' of '+pages;
  pager.innerHTML='';
  const prev=document.createElement('button');prev.innerHTML='&larr;';prev.disabled=page<=1;prev.setAttribute('aria-label','Previous page');prev.onclick=()=>{page--;render()};pager.appendChild(prev);
- for(let n=1;n<=pages;n++){const b=document.createElement('button');b.textContent=n;if(n===page)b.className='on';b.onclick=()=>{page=n;render()};pager.appendChild(b)}
+ let start=Math.max(1,Math.min(page-4,pages-9));let end=Math.min(pages,start+9);for(let n=start;n<=end;n++){const b=document.createElement('button');b.textContent=n;if(n===page)b.className='on';b.onclick=()=>{page=n;render()};pager.appendChild(b)}
  const next=document.createElement('button');next.innerHTML='&rarr;';next.disabled=page>=pages;next.setAttribute('aria-label','Next page');next.onclick=()=>{page++;render()};pager.appendChild(next);
 }
 s.addEventListener('input',()=>{page=1;render()});render();
