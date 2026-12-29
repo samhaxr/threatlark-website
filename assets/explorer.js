@@ -550,7 +550,7 @@ class Explorer extends HTMLElement{
  // Orthographic camera. Models are assembled in local coordinates and sorted by depth.
  const canvas=q('canvas'),screen=canvas.getContext('2d'),groundLayer=document.createElement('canvas'),models=document.createElement('canvas');
  const pi=Math.PI,TAU=pi*2,{cos,sin,abs,max,min}=Math;
- let scale=1,dirty=true,width,height,mid,ground,ctx,dpr,yaw=0,elev=.69,zoom=1,hover=-1;
+ let scale=1,dirty=true,width,height,mid,ground,ctx,dpr,yaw=0,elev=.69,zoom=.72,hover=-1;
  const blue='#14d2ff',amber='#ffb833',ice='#daefff',steel='#607d9e',slate='#294363',dark='#101f37';
  const stations=[[-4.57,-6.12],[0,-6.12],[-4.89,0],[4.89,0],[-5.07,6.12],[-1.69,6.12],[1.69,6.12],[5.07,6.12],[4.57,-6.12],[0,0]].map(([x,z],i)=>({x,z,i,a:[.54,-.34,.45,-.55,.4,.4,-.42,-.5,-.35,0][i],color:blue}));
  function project(x,y,z){
@@ -894,9 +894,9 @@ function globe(s){
  let sorted=[...stations].sort((a,b)=>b.point[2]-a.point[2])
  return sorted.find(s=>s.i===9?abs(s.point[0]-x)<scale*1.54&&y>s.point[1]-scale*2.45&&y<s.point[1]+scale*.75:Math.hypot((s.point[0]-x)/scale,(s.point[1]-.62*scale-y)/(1.12*scale))<1.31)?.i??-1
  }
- function resetView(){zoom=1;elev=.69;yaw=0;dirty=true;focusNode(-1);zoomButtons()}
- function zoomButtons(){q('.in').disabled=zoom>=1.55;q('.out').disabled=zoom<=.74}
- function scaleBy(dx){zoom=max(.74,min(1.55,zoom+dx));dirty=true;zoomButtons()}
+ function resetView(){zoom=.72;elev=.69;yaw=0;dirty=true;focusNode(-1);zoomButtons()}
+ function zoomButtons(){q('.in').disabled=zoom>=1.55;q('.out').disabled=zoom<=.44}
+ function scaleBy(dx){zoom=max(.44,min(1.55,zoom+dx));dirty=true;zoomButtons()}
  q('.in').onclick=()=>scaleBy(.14);q('.out').onclick=()=>scaleBy(-.14);q('.reset').onclick=resetView
  canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
