@@ -508,12 +508,12 @@ class Explorer extends HTMLElement{
  panel.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'})
  }
  }
- function overview(){tour(false);quiz=false;walk=-1;index=HUB;response=false;display();resetView()}
- function follow(n){tour(false);quiz=false;walk=n;index=journey[n][0];response=false;display();resetView()}
+ function overview(){tour(false);quiz=false;walk=-1;index=HUB;response=false;display()}
+ function follow(n){tour(false);quiz=false;walk=n;index=journey[n][0];response=false;display()}
  function choose(i,keep=false){
  if(i===HUB)return overview();
  if(!keep)tour(false);
- walk=-1;index=(i+9)%9;which=0;response=quiz&&solved.has(index);display();resetView()
+ walk=-1;index=(i+9)%9;which=0;response=quiz&&solved.has(index);display()
  }
  q('.overview').onclick=overview;
  q('.backmap').onclick=()=>{q('header').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});labels[index].focus({preventScroll:true})};
