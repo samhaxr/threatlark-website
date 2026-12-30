@@ -376,3 +376,9 @@ body:has(#dash-view[open]){overflow:hidden}
 @media(max-width:970px){.evidence-table th,.evidence-table td{padding:16px}.proof .screenhead,.cadence .screenhead{font-size:15px}.cadence .screenhead small{white-space:normal}.timeline{padding:20px}.timeline li{grid-template-columns:63px 1fr}.timeline li div{padding-left:18px}}
 @media(max-width:800px){.cadence,.proof .sample{gap:28px}.evidence-table table,.evidence-table tbody,.evidence-table tr,.evidence-table th,.evidence-table td{display:block}.evidence-table th:first-child{width:auto}.evidence-table thead{display:none}.evidence-table th{font-size:20px;padding:0 0 6px}.evidence-table td{padding:8px 0 0}.evidence-table tr{padding:20px}.evidence-table td:before{display:block;font-size:14px;color:#e7eef9;font-weight:700;content:attr(data-heading)}}
 @media(max-width:520px){.proof .screenhead,.cadence .screenhead{flex-wrap:wrap;gap:5px 9px}.proof .screenhead small,.cadence .screenhead small{font-size:11px}.proof dl{font-size:14px}.timeline{padding:18px 14px}.timeline time{font-size:13px}.timeline li{grid-template-columns:58px 1fr}.proof .tabs button{padding:13px 2px;font-size:14px}}
+.demo-video{padding-block:clamp(68px,7.5vw,118px)}
+.demo-video .lead{margin-top:18px;max-width:72ch}
+.demo-player{margin-top:38px;border:1px solid #303e53;border-radius:15px;overflow:hidden;background:#0e1522;box-shadow:0 18px 42px #0003}
+.demo-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#080b13}
+.demo-caption{margin-top:16px;font-size:15px;color:#90a3bb}
+@media(max-width:800px){.demo-video{padding-block:60px}.demo-player{margin-top:28px;border-radius:12px}}
