@@ -391,3 +391,6 @@ body:has(#dash-view[open]){overflow:hidden}
 .video-grid{align-items:stretch}.video-grid article{display:flex;flex-direction:column}.video-grid article p{min-height:3em}.video-grid .demo-player{margin-top:auto}.video-grid video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 
 #lark-hologram{width:100%;aspect-ratio:1.18;display:block;cursor:crosshair;touch-action:none}
+.follow{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:350px;margin-top:26px}
+.follow strong{grid-column:1/-1;margin-bottom:2px}
+.footgrid .follow a:not(.brand){justify-content:center;padding:11px 14px;border-radius:10px;width:100%}
