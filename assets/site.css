@@ -398,3 +398,5 @@ body:has(#dash-view[open]){overflow:hidden}
 .follow strong{flex:0 0 auto;margin:0 2px 0 0}
 .footgrid .follow a:not(.brand){width:auto;justify-content:center;padding:7px 10px;border-radius:8px;font-size:13px;white-space:nowrap}
 @media(max-width:520px){.follow{flex-wrap:wrap}}
+.heroart{pointer-events:auto;z-index:2}
+#lark-hologram{pointer-events:auto}
