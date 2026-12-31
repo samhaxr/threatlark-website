@@ -4,7 +4,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rs(){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);ps=P.map(p=>({x:p[0]*W,y:p[1]*H,v:p[2]}));draw()}
 function draw(){x.clearRect(0,0,W,H);for(let i=0;i<ps.length;i++){const a=ps[i];for(let j=i+1;j<ps.length;j++){const b=ps[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<900){x.strokeStyle='rgba(35,190,240,'+(0.16-d2/7000)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
 for(const p of ps){const near=false,md=Math.hypot(p.x-mx*W,p.y-my*H);x.beginPath();x.arc(p.x+Math.sin(t*1.3+p.y*.025)*2.2,p.y+Math.cos(t*1.1+p.x*.02)*1.8,near||md<70?2.6:1.3,0,6.28);x.fillStyle=near?'#e8fdff':'#2fd4f5';x.globalAlpha=.45+p.v*.55;x.fill()}
-x.globalAlpha=1;const cx=mx*W,cy=my*H;for(let k=0;k<3;k++){x.beginPath();x.arc(cx,cy,26+k*22+Math.sin(t*3-k)*4+pulse*90,0,6.28);x.strokeStyle='rgba(80,225,255,'+(.55-k*.16)+')';x.stroke()}}
+x.globalAlpha=1;const cx=mx*W,cy=my*H,edge=Math.max(0,Math.min(1,Math.min(cx,W-cx,cy,H-cy)/90));for(let k=0;k<3;k++){x.beginPath();x.arc(cx,cy,(26+k*22+Math.sin(t*3-k)*4+pulse*90)*(.55+.45*edge),0,6.28);x.strokeStyle='rgba(80,225,255,'+((.55-k*.16)*edge)+')';x.stroke()}}
 function f(){t+=.016;pulse*=.97;draw();raf=requestAnimationFrame(f)}
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;if(reduced)draw()});
 c.addEventListener('click',()=>pulse=1);addEventListener('resize',rs);rs();if(!reduced)f();})();
