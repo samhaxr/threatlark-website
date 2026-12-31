@@ -389,3 +389,5 @@ body:has(#dash-view[open]){overflow:hidden}
 @media(max-width:800px){.video-grid{grid-template-columns:1fr}}
 
 .video-grid{align-items:stretch}.video-grid article{display:flex;flex-direction:column}.video-grid article p{min-height:3em}.video-grid .demo-player{margin-top:auto}.video-grid video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+
+#lark-hologram{width:100%;aspect-ratio:1.18;display:block;cursor:crosshair;touch-action:none}
