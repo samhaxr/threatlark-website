@@ -394,3 +394,7 @@ body:has(#dash-view[open]){overflow:hidden}
 .follow{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:350px;margin-top:26px}
 .follow strong{grid-column:1/-1;margin-bottom:2px}
 .footgrid .follow a:not(.brand){justify-content:center;padding:11px 14px;border-radius:10px;width:100%}
+.follow{display:flex;flex-wrap:nowrap;gap:8px;max-width:none;margin-top:22px;align-items:center}
+.follow strong{flex:0 0 auto;margin:0 2px 0 0}
+.footgrid .follow a:not(.brand){width:auto;justify-content:center;padding:7px 10px;border-radius:8px;font-size:13px;white-space:nowrap}
+@media(max-width:520px){.follow{flex-wrap:wrap}}
