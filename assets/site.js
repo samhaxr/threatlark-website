@@ -3,14 +3,14 @@
  const page=document.body.dataset.page;
  // Preserve bookmarks to the previous hash-routed site.
  const legacy={home:'index',buy:'demo',platform:'platform','attack-surface':'attack-surface',scanners:'scanners',threatleak:'threatleak','threat-intelligence':'threat-intelligence',security:'security',automation:'automation',reporting:'reporting',deployment:'deployment','web-appsec':'web-appsec',explore:'explore'};
- const redirect=()=>{const key=location.hash.slice(2).split('?')[0];if(location.hash.startsWith('#/')&&Object.hasOwn(legacy,key))location.replace(legacy[key]+'.html')};
+ const redirect=()=>{const key=location.hash.slice(2).split('?')[0];if(location.hash.startsWith('#/')&&Object.hasOwn(legacy,key))location.replace(legacy[key])};
  redirect();window.addEventListener('hashchange',redirect);
  const menu=q('.hamb'),nav=q('#nav'),dropdowns=all('.dropdown');
  function close(except=null){for(let item of dropdowns)if(item!==except)item.open=false}
  function toggle(value){menu.setAttribute('aria-expanded',String(value));nav.classList.toggle('open',value);if(!value)close()}
  menu.onclick=()=>toggle(!nav.classList.contains('open'));
  for(let d of dropdowns)d.ontoggle=()=>{if(d.open)close(d)};
- for(let item of all('a[href="'+page+'.html"]'))item.setAttribute('aria-current','page');
+ for(let item of all('a[href="'+page+'"]'))item.setAttribute('aria-current','page');
  document.addEventListener('click',e=>{if(!e.target.closest('.dropdown'))close();if(!e.target.closest('.nav'))toggle(false)});
  document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){

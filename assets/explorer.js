@@ -442,8 +442,8 @@ class Explorer extends HTMLElement{
  q('.eyebrow').textContent=home?'Start here':guide?'Follow a finding':quiz?'What would you do?':'Module overview';
  q('.progress').hidden=home||guide;
  prev.hidden=home;prev.title=guide?'Previous step':'Previous module';prev.setAttribute('aria-label',prev.title);
- read.hidden=guide;read.href=d.route+'.html';read.textContent=home?'Platform':'Learn more';
- if(home)read.href='platform.html';
+ read.hidden=guide;read.href=d.route;read.textContent=home?'Platform':'Learn more';
+ if(home)read.href='platform';
  read.setAttribute('aria-label',home?'Platform overview':'Learn more about '+d.title);
  q('.overview').hidden=home;
  q('.reviewed').textContent=quiz?(solved.size===9?(9-missed.size)+'/9 first try':solved.size+'/9 solved'):seen.size?seen.size+'/9 reviewed':'';
